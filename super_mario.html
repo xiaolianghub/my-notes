@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>超级玛丽</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            font-family: 'Arial', sans-serif;
+        }
+
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            width: 640px;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            color: white;
+        }
+
+        #gameCanvas {
+            border: 4px solid #333;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(255, 255, 0, 0.3);
+        }
+
+        .controls {
+            display: flex;
+            gap: 30px;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .controls p {
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .game-over {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .game-over h1 {
+            color: #ff4444;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff6b6b, #ff4444);
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div>分数: <span id="score">0</span></div>
+            <div>金币: <span id="coins">0</span></div>
+            <div>生命: <span id="lives">3</span></div>
+        </div>
+        <canvas id="gameCanvas" width="640" height="480"></canvas>
+        <div class="controls">
+            <div>
+                <p>← → 移动</p>
+                <p>↑ 跳跃</p>
+                <p>Z 冲刺</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-over hidden" id="gameOver">
+        <h1>游戏结束</h1>
+        <p style="color: white; margin-bottom: 20px;">最终得分: <span id="finalScore">0</span></p>
+        <button class="btn" onclick="restartGame()">重新开始</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // 游戏常量
+        const GRAVITY = 0.5;
+        const GROUND_Y = 420;
+        const SPEED = 5;
+
+        // 游戏状态
+        let score = 0;
+        let coins = 0;
+        let lives = 3;
+        let isGameOver = false;
+        let gameLoop;
+
+        // 玩家
+        const player = {
+            x: 50,
+            y: GROUND_Y - 40,
+            width: 32,
+            height: 40,
+            velocityX: 0,
+            velocityY: 0,
+            isJumping: false,
+            facingRight: true,
+            speedBoost: 1
+        };
+
+        // 平台/地面
+        const platforms = [
+            { x: 0, y: GROUND_Y, width: 640, height: 60, type: 'ground' },
+            { x: 100, y: 350, width: 150, height: 20 },
+            { x: 350, y: 300, width: 150, height: 20 },
+            { x: 500, y: 250, width: 100, height: 20 },
+            { x: 250, y: 200, width: 120, height: 20 },
+        ];
+
+        // 敌人
+        const enemies = [
+            { x: 200, y: GROUND_Y - 25, width: 30, height: 25, speed: 1, direction: -1 },
+            { x: 400, y: GROUND_Y - 25, width: 30, height: 25, speed: 1.5, direction: 1 },
+        ];
+
+        // 金币
+        const coinsList = [
+            { x: 150, y: 320, width: 20, height: 20, collected: false },
+            { x: 400, y: 270, width: 20, height: 20, collected: false },
+            { x: 550, y: 220, width: 20, height: 20, collected: false },
+            { x: 300, y: 170, width: 20, height: 20, collected: false },
+        ];
+
+        // 管道
+        const pipes = [
+            { x: 150, y: GROUND_Y - 60, width: 40, height: 60 },
+            { x: 500, y: GROUND_Y - 80, width: 40, height: 80 },
+        ];
+
+        // 旗帜（终点）
+        const flag = { x: 600, y: GROUND_Y - 150, width: 10, height: 150 };
+
+        // 键盘控制
+        const keys = {};
+
+        document.addEventListener('keydown', (e) => {
+            keys[e.key] = true;
+            if (e.key === 'z' || e.key === 'Z') {
+                player.speedBoost = 1.8;
+            }
+        });
+
+        document.addEventListener('keyup', (e) => {
+            keys[e.key] = false;
+            if (e.key === 'z' || e.key === 'Z') {
+                player.speedBoost = 1;
+            }
+        });
+
+        function update() {
+            if (isGameOver) return;
+
+            // 左右移动
+            player.velocityX = 0;
+            if (keys['ArrowLeft'] || keys['a']) {
+                player.velocityX = -SPEED * player.speedBoost;
+                player.facingRight = false;
+            }
+            if (keys['ArrowRight'] || keys['d']) {
+                player.velocityX = SPEED * player.speedBoost;
+                player.facingRight = true;
+            }
+
+            // 跳跃
+            if ((keys['ArrowUp'] || keys['w'] || keys[' ']) && !player.isJumping) {
+                player.velocityY = -12;
+                player.isJumping = true;
+            }
+
+            // 重力
+            player.velocityY += GRAVITY;
+
+            // 更新位置
+            player.x += player.velocityX;
+            player.y += player.velocityY;
+
+            // 边界限制
+            if (player.x < 0) player.x = 0;
+            if (player.x > canvas.width - player.width) player.x = canvas.width - player.width;
+
+            // 平台碰撞检测
+            player.isJumping = true;
+            for (let platform of platforms) {
+                if (checkCollision(player, platform)) {
+                    // 从上方落下
+                    if (player.velocityY > 0 && player.y + player.height - player.velocityY <= platform.y) {
+                        player.y = platform.y - player.height;
+                        player.velocityY = 0;
+                        player.isJumping = false;
+                    }
+                }
+            }
+
+            // 管道碰撞
+            for (let pipe of pipes) {
+                if (checkCollision(player, pipe)) {
+                    // 从上方碰撞
+                    if (player.velocityY > 0 && player.y + player.height - player.velocityY <= pipe.y) {
+                        player.y = pipe.y - player.height;
+                        player.velocityY = 0;
+                        player.isJumping = false;
+                    } else {
+                        // 侧面碰撞
+                        if (player.x + player.width / 2 < pipe.x + pipe.width / 2) {
+                            player.x = pipe.x - player.width;
+                        } else {
+                            player.x = pipe.x + pipe.width;
+                        }
+                    }
+                }
+            }
+
+            // 更新敌人
+            enemies.forEach(enemy => {
+                enemy.x += enemy.speed * enemy.direction;
+                if (enemy.x < 0 || enemy.x > canvas.width - enemy.width) {
+                    enemy.direction *= -1;
+                }
+
+                // 踩到敌人
+                if (checkCollision(player, enemy) && player.velocityY > 0 && 
+                    player.y + player.height - player.velocityY < enemy.y + enemy.height / 2) {
+                    enemy.x = -100; // 移除敌人
+                    player.velocityY = -8;
+                    score += 100;
+                    updateUI();
+                } else if (checkCollision(player, enemy)) {
+                    // 被敌人碰到
+                    playerDeath();
+                }
+            });
+
+            // 收集金币
+            coinsList.forEach(coin => {
+                if (!coin.collected && checkCollision(player, coin)) {
+                    coin.collected = true;
+                    coins++;
+                    score += 50;
+                    updateUI();
+                }
+            });
+
+            // 掉落检测
+            if (player.y > canvas.height) {
+                playerDeath();
+            }
+
+            // 到达终点
+            if (checkCollision(player, { x: flag.x - 20, y: flag.y, width: 30, height: flag.height })) {
+                score += 1000;
+                alert('恭喜通关！得分: ' + score);
+                restartGame();
+            }
+
+            draw();
+        }
+
+        function checkCollision(rect1, rect2) {
+            return rect1.x < rect2.x + rect2.width &&
+                   rect1.x + rect1.width > rect2.x &&
+                   rect1.y < rect2.y + rect2.height &&
+                   rect1.y + rect1.height > rect2.y;
+        }
+
+        function playerDeath() {
+            lives--;
+            updateUI();
+            
+            if (lives <= 0) {
+                gameOver();
+            } else {
+                // 重生
+                player.x = 50;
+                player.y = GROUND_Y - 40;
+                player.velocityX = 0;
+                player.velocityY = 0;
+            }
+        }
+
+        function gameOver() {
+            isGameOver = true;
+            clearInterval(gameLoop);
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('gameOver').classList.remove('hidden');
+        }
+
+        function restartGame() {
+            // 重置状态
+            score = 0;
+            coins = 0;
+            lives = 3;
+            isGameOver = false;
+            
+            // 重置玩家
+            player.x = 50;
+            player.y = GROUND_Y - 40;
+            player.velocityX = 0;
+            player.velocityY = 0;
+            player.isJumping = false;
+            
+            // 重置敌人
+            enemies[0].x = 200;
+            enemies[0].direction = -1;
+            enemies[1].x = 400;
+            enemies[1].direction = 1;
+            
+            // 重置金币
+            coinsList.forEach(coin => coin.collected = false);
+            
+            // 更新UI
+            updateUI();
+            document.getElementById('gameOver').classList.add('hidden');
+            
+            // 重新开始游戏循环
+            gameLoop = setInterval(update, 1000 / 60);
+        }
+
+        function updateUI() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('coins').textContent = coins;
+            document.getElementById('lives').textContent = lives;
+        }
+
+        function draw() {
+            // 背景（天空）
+            ctx.fillStyle = '#87CEEB';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 云朵
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(100, 80, 25, 0, Math.PI * 2);
+            ctx.arc(130, 80, 30, 0, Math.PI * 2);
+            ctx.arc(160, 80, 25, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(400, 100, 20, 0, Math.PI * 2);
+            ctx.arc(430, 100, 25, 0, Math.PI * 2);
+            ctx.arc(460, 100, 20, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 远山
+            ctx.fillStyle = '#2d5a27';
+            ctx.beginPath();
+            ctx.moveTo(0, GROUND_Y);
+            ctx.lineTo(100, GROUND_Y - 100);
+            ctx.lineTo(200, GROUND_Y);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(200, GROUND_Y);
+            ctx.lineTo(350, GROUND_Y - 80);
+            ctx.lineTo(500, GROUND_Y);
+            ctx.fill();
+
+            // 绘制平台
+            platforms.forEach(platform => {
+                ctx.fillStyle = platform.type === 'ground' ? '#8B4513' : '#654321';
+                ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
+                // 平台纹理
+                if (platform.type === 'ground') {
+                    ctx.fillStyle = '#654321';
+                    for (let i = 0; i < platform.width; i += 20) {
+                        ctx.fillRect(platform.x + i, platform.y, 10, 10);
+                    }
+                }
+            });
+
+            // 绘制管道
+            pipes.forEach(pipe => {
+                ctx.fillStyle = '#228B22';
+                ctx.fillRect(pipe.x, pipe.y, pipe.width, pipe.height);
+                ctx.fillStyle = '#1a6b1a';
+                ctx.fillRect(pipe.x + 5, pipe.y, pipe.width - 10, pipe.height);
+            });
+
+            // 绘制金币
+            coinsList.forEach(coin => {
+                if (!coin.collected) {
+                    ctx.fillStyle = '#FFD700';
+                    ctx.beginPath();
+                    ctx.arc(coin.x + 10, coin.y + 10, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#FFA500';
+                    ctx.beginPath();
+                    ctx.arc(coin.x + 10, coin.y + 10, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+
+            // 绘制敌人（蘑菇）
+            enemies.forEach(enemy => {
+                if (enemy.x > -50) {
+                    // 身体
+                    ctx.fillStyle = '#8B0000';
+                    ctx.beginPath();
+                    ctx.ellipse(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2, 
+                               enemy.width / 2, enemy.height / 2 - 5, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    // 头部
+                    ctx.fillStyle = '#8B4513';
+                    ctx.beginPath();
+                    ctx.arc(enemy.x + enemy.width / 2, enemy.y + 8, enemy.width / 2, 0, Math.PI * 2);
+                    ctx.fill();
+                    // 眼睛
+                    ctx.fillStyle = 'white';
+                    ctx.beginPath();
+                    ctx.arc(enemy.x + 10, enemy.y + 5, 4, 0, Math.PI * 2);
+                    ctx.arc(enemy.x + 20, enemy.y + 5, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = 'black';
+                    ctx.beginPath();
+                    ctx.arc(enemy.x + (enemy.direction > 0 ? 12 : 8), enemy.y + 5, 2, 0, Math.PI * 2);
+                    ctx.arc(enemy.x + (enemy.direction > 0 ? 22 : 18), enemy.y + 5, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+
+            // 绘制旗帜
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(flag.x, flag.y, 8, flag.height);
+            ctx.fillStyle = '#ff0000';
+            ctx.beginPath();
+            ctx.moveTo(flag.x + 8, flag.y + 10);
+            ctx.lineTo(flag.x + 50, flag.y + 25);
+            ctx.lineTo(flag.x + 8, flag.y + 40);
+            ctx.fill();
+
+            // 绘制玩家（马里奥）
+            // 身体
+            ctx.fillStyle = '#ff0000';
+            ctx.fillRect(player.x + 6, player.y + 15, 20, 20);
+            // 裤子
+            ctx.fillStyle = '#00008B';
+            ctx.fillRect(player.x + 6, player.y + 35, 20, 5);
+            // 头
+            ctx.fillStyle = '#FFDAB9';
+            ctx.fillRect(player.x + 8, player.y + 2, 16, 15);
+            // 帽子
+            ctx.fillStyle = '#ff0000';
+            ctx.fillRect(player.x + 6, player.y, 20, 8);
+            ctx.fillRect(player.x + (player.facingRight ? 18 : 4), player.y + 6, 12, 4);
+            // 眼睛
+            ctx.fillStyle = 'black';
+            ctx.fillRect(player.x + (player.facingRight ? 18 : 12), player.y + 5, 4, 4);
+            // 胡子
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(player.x + 12, player.y + 12, 8, 3);
+        }
+
+        // 启动游戏
+        gameLoop = setInterval(update, 1000 / 60);
+        updateUI();
+    </script>
+</body>
+</html>

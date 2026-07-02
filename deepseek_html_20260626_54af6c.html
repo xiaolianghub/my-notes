@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>📚 常用英文 100 词（含例句释义+搜索）</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body {
+            background: linear-gradient(145deg, #f0f4ff, #d9e4f5);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .app-container {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 24px 20px 32px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25), inset 0 1px 2px rgba(255,255,255,0.6);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .tip-bar {
+            background: rgba(255,255,255,0.5);
+            border-radius: 30px;
+            padding: 8px 16px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: #334155;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.8);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 14px;
+        }
+        .tip-bar span { white-space: nowrap; }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header h1 span {
+            background: #3b82f6;
+            color: white;
+            font-size: 14px;
+            border-radius: 40px;
+            padding: 2px 12px;
+            font-weight: 500;
+        }
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .header-actions button {
+            background: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #1e293b;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.6);
+            transition: all 0.2s;
+        }
+        .header-actions button:active { transform: scale(0.95); }
+        .mode-toggle {
+            display: flex;
+            background: rgba(255,255,255,0.6);
+            border-radius: 40px;
+            padding: 4px;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+        .mode-btn {
+            border: none;
+            background: transparent;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .mode-btn.active { background: #3b82f6; color: white; box-shadow: 0 4px 10px rgba(59,130,246,0.3); }
+        /* 搜索栏 */
+        .search-area {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .search-area input {
+            flex: 1;
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.8);
+            background: rgba(255,255,255,0.7);
+            font-size: 15px;
+            outline: none;
+            transition: all 0.2s;
+        }
+        .search-area input:focus {
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+        .search-area button {
+            background: #3b82f6;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .search-area button:active { transform: scale(0.95); }
+        .progress-bar {
+            background: rgba(255,255,255,0.7);
+            height: 6px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            border-radius: 10px;
+            transition: width 0.4s;
+        }
+        .counter { text-align: right; font-size: 13px; font-weight: 500; color: #475569; margin-top: 4px; }
+        /* 学习卡片 */
+        .card-flip-container {
+            perspective: 1000px;
+            margin-bottom: 24px;
+            min-height: 220px;
+            cursor: pointer;
+        }
+        .card {
+            position: relative;
+            width: 100%;
+            min-height: 220px;
+            transition: transform 0.6s cubic-bezier(0.23,1,0.32,1);
+            transform-style: preserve-3d;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px -8px rgba(0,0,0,0.15);
+        }
+        .card.flipped { transform: rotateY(180deg); }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            min-height: 220px;
+            backface-visibility: hidden;
+            border-radius: 28px;
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: white;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        .card-front { background: linear-gradient(135deg, #ffffff, #f8fafc); }
+        .card-back { transform: rotateY(180deg); background: linear-gradient(135deg, #f1f5f9, #e2e8f0); }
+        .card-face .word-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .card-face .word { font-size: 38px; font-weight: 700; color: #0f172a; }
+        .card-face .meaning { font-size: 28px; font-weight: 600; color: #1e293b; }
+        .card-face .example-block {
+            margin-top: 14px;
+            width: 100%;
+            max-width: 90%;
+            background: rgba(255,255,255,0.6);
+            padding: 12px 18px;
+            border-radius: 20px;
+            border-left: 4px solid #3b82f6;
+            text-align: left;
+        }
+        .card-face .example-en {
+            font-size: 16px;
+            color: #0f172a;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: space-between;
+        }
+        .card-face .example-zh {
+            font-size: 14px;
+            color: #475569;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px dashed #cbd5e1;
+        }
+        .card-face .hint { margin-top: 16px; font-size: 13px; color: #94a3b8; padding: 6px 18px; border-radius: 40px; border: 1px dashed #cbd5e1; }
+        .speak-btn {
+            background: #eff6ff;
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(59,130,246,0.15);
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            touch-action: manipulation;
+        }
+        .speak-btn:active { transform: scale(0.85); background: #dbeafe; }
+        .speak-btn.small {
+            width: 32px;
+            height: 32px;
+            font-size: 16px;
+        }
+        .nav-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .nav-btn {
+            background: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e293b;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid rgba(255,255,255,0.6);
+            flex: 1;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            background: rgba(255,255,255,0.7);
+        }
+        .nav-btn:active { transform: scale(0.96); }
+        .nav-btn.primary { background: #3b82f6; color: white; border: none; box-shadow: 0 8px 18px -6px rgba(59,130,246,0.4); flex: 1.5; }
+        .nav-btn.primary:active { background: #2563eb; }
+        .quiz-section { display: none; flex-direction: column; gap: 16px; margin-top: 8px; }
+        .quiz-section.active { display: flex; }
+        .quiz-question {
+            font-size: 22px;
+            font-weight: 600;
+            color: #0f172a;
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .quiz-word-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .quiz-word-area #quizWord { font-size: 32px; }
+        .quiz-question small { display: block; font-size: 14px; font-weight: 400; color: #64748b; margin-top: 6px; }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .option-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 14px 8px;
+            border-radius: 20px;
+            font-size: 17px;
+            font-weight: 500;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+        }
+        .option-btn:active { transform: scale(0.95); }
+        .option-btn.correct { background: #dcfce7; border-color: #22c55e; color: #166534; }
+        .option-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        .option-btn.disabled { pointer-events: none; opacity: 0.7; }
+        .quiz-feedback {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 40px;
+            background: rgba(255,255,255,0.5);
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* 模态框 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: white;
+            border-radius: 40px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            padding: 24px 20px;
+            overflow-y: auto;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .modal-content h2 {
+            font-size: 22px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: white;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .modal-content h2 button {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .word-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .word-item {
+            display: flex;
+            flex-direction: column;
+            padding: 10px 14px;
+            border-radius: 16px;
+            background: #f8fafc;
+            border-left: 4px solid #3b82f6;
+        }
+        .word-item .en { font-weight: 700; font-size: 18px; color: #0f172a; }
+        .word-item .zh { font-size: 16px; color: #1e293b; margin-top: 2px; }
+        .word-item .ex { font-size: 14px; color: #64748b; font-style: italic; margin-top: 4px; padding: 4px 10px; background: rgba(255,255,255,0.5); border-radius: 12px; }
+        .word-item .ex-zh { font-size: 13px; color: #334155; margin-top: 2px; padding-left: 10px; border-left: 2px solid #94a3b8; }
+        @media (max-width: 420px) {
+            .app-container { padding: 16px; border-radius: 32px; }
+            .card-face .word { font-size: 32px; }
+            .card-face .meaning { font-size: 24px; }
+            .options-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .option-btn { padding: 12px 4px; font-size: 15px; }
+            .mode-btn { font-size: 12px; padding: 4px 10px; }
+            .speak-btn { width: 42px; height: 42px; font-size: 20px; }
+            .quiz-word-area #quizWord { font-size: 26px; }
+            .search-area input { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="app">
+    <div class="tip-bar">
+        <span>💡 点击卡片翻转查看 <b>释义</b> 和 <b>例句</b></span>
+        <span>🔊 点击喇叭听发音（单词 / 例句）</span>
+        <span>⌨️ 空格键快速发音</span>
+    </div>
+
+    <div class="header">
+        <h1>📖 词汇 <span>100</span></h1>
+        <div class="header-actions">
+            <button id="vocabListBtn">📋 词汇表</button>
+            <div class="mode-toggle">
+                <button class="mode-btn active" data-mode="learn" id="modeLearnBtn">📘 学习</button>
+                <button class="mode-btn" data-mode="quiz" id="modeQuizBtn">🧠 测验</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 搜索栏（仅学习模式可见） -->
+    <div class="search-area" id="searchArea">
+        <input type="text" id="searchInput" placeholder="🔍 搜索单词（如 hello）" />
+        <button id="searchBtn">搜索</button>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="counter" id="counterText">1 / 100</div>
+
+    <!-- 学习模式 -->
+    <div id="learnSection">
+        <div class="card-flip-container" id="cardContainer">
+            <div class="card" id="flashCard">
+                <div class="card-face card-front">
+                    <div class="word-area">
+                        <div class="word" id="frontWord">Hello</div>
+                        <button class="speak-btn" id="speakLearnBtn" aria-label="发音单词">🔊</button>
+                    </div>
+                    <div class="hint">👆 点击翻转查看释义和例句</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="meaning" id="backMeaning">你好</div>
+                    <div class="example-block">
+                        <div class="example-en" id="backExample">
+                            <span>"Hello, how are you?"</span>
+                            <button class="speak-btn small" id="speakExampleBtn" aria-label="发音例句">🔊</button>
+                        </div>
+                        <div class="example-zh" id="backExampleZh">你好，你好吗？</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-group">
+            <button class="nav-btn" id="prevBtn">◀ 上一个</button>
+            <button class="nav-btn primary" id="shuffleBtn">🎲 随机</button>
+            <button class="nav-btn" id="nextBtn">下一个 ▶</button>
+        </div>
+    </div>
+
+    <!-- 测验模式 -->
+    <div class="quiz-section" id="quizSection">
+        <div class="quiz-question">
+            <div class="quiz-word-area">
+                <span id="quizWord">Hello</span>
+                <button class="speak-btn" id="speakQuizBtn" aria-label="发音">🔊</button>
+            </div>
+            <small>选择正确的中文释义</small>
+        </div>
+        <div class="options-grid" id="optionsContainer">
+            <button class="option-btn" data-index="0">你好</button>
+            <button class="option-btn" data-index="1">再见</button>
+            <button class="option-btn" data-index="2">谢谢</button>
+            <button class="option-btn" data-index="3">请</button>
+        </div>
+        <div class="quiz-feedback" id="quizFeedback">💡 点击选项开始测验</div>
+        <button class="nav-btn primary" id="nextQuizBtn" style="width:100%; margin-top:6px;">下一题 ➜</button>
+    </div>
+</div>
+
+<!-- 词汇表模态框 -->
+<div class="modal-overlay" id="vocabModal">
+    <div class="modal-content">
+        <h2>📖 全部词汇（含例句翻译） <button id="closeModalBtn">✕</button></h2>
+        <div class="word-list" id="wordListContainer"></div>
+    </div>
+</div>
+
+<script>
+    // ======================== 词汇库（100 个常用词，全部含例句中文翻译） ========================
+    const vocabulary = [
+        { word: "Hello", meaning: "你好", example: "Hello, how are you?", example_zh: "你好，你好吗？" },
+        { word: "Goodbye", meaning: "再见", example: "Goodbye, see you tomorrow.", example_zh: "再见，明天见。" },
+        { word: "Thank you", meaning: "谢谢", example: "Thank you for your help.", example_zh: "谢谢你的帮助。" },
+        { word: "Please", meaning: "请", example: "Please sit down.", example_zh: "请坐。" },
+        { word: "Sorry", meaning: "对不起", example: "I'm sorry, I'm late.", example_zh: "对不起，我迟到了。" },
+        { word: "Yes", meaning: "是的", example: "Yes, I agree.", example_zh: "是的，我同意。" },
+        { word: "No", meaning: "不是", example: "No, I don't like it.", example_zh: "不，我不喜欢它。" },
+        { word: "Friend", meaning: "朋友", example: "He is my best friend.", example_zh: "他是我最好的朋友。" },
+        { word: "Family", meaning: "家庭", example: "I love my family.", example_zh: "我爱我的家庭。" },
+        { word: "Water", meaning: "水", example: "I need some water.", example_zh: "我需要一些水。" },
+        { word: "Food", meaning: "食物", example: "The food is delicious.", example_zh: "这食物很美味。" },
+        { word: "House", meaning: "房子", example: "They have a big house.", example_zh: "他们有一座大房子。" },
+        { word: "School", meaning: "学校", example: "I go to school at 8.", example_zh: "我八点去上学。" },
+        { word: "Teacher", meaning: "老师", example: "She is a good teacher.", example_zh: "她是一位好老师。" },
+        { word: "Student", meaning: "学生", example: "He is a smart student.", example_zh: "他是一个聪明的学生。" },
+        { word: "Happy", meaning: "快乐的", example: "I feel very happy.", example_zh: "我感到非常快乐。" },
+        { word: "Sad", meaning: "悲伤的", example: "Why are you sad?", example_zh: "你为什么悲伤？" },
+        { word: "Big", meaning: "大的", example: "This is a big apple.", example_zh: "这是一个大苹果。" },
+        { word: "Small", meaning: "小的", example: "It's a small cat.", example_zh: "它是一只小猫。" },
+        { word: "Beautiful", meaning: "美丽的", example: "The flower is beautiful.", example_zh: "这朵花很美丽。" },
+        { word: "Morning", meaning: "早上", example: "Good morning!", example_zh: "早上好！" },
+        { word: "Evening", meaning: "傍晚", example: "Good evening.", example_zh: "晚上好。" },
+        { word: "Night", meaning: "夜晚", example: "Good night, sleep well.", example_zh: "晚安，睡个好觉。" },
+        { word: "Love", meaning: "爱", example: "I love you.", example_zh: "我爱你。" },
+        { word: "Dream", meaning: "梦想", example: "Follow your dream.", example_zh: "追随你的梦想。" },
+        { word: "Book", meaning: "书", example: "I read a book every day.", example_zh: "我每天读一本书。" },
+        { word: "Car", meaning: "汽车", example: "This is my car.", example_zh: "这是我的汽车。" },
+        { word: "City", meaning: "城市", example: "New York is a big city.", example_zh: "纽约是一个大城市。" },
+        { word: "Country", meaning: "国家", example: "China is a large country.", example_zh: "中国是一个大国。" },
+        { word: "Day", meaning: "天", example: "Have a nice day!", example_zh: "祝你今天愉快！" },
+        { word: "Time", meaning: "时间", example: "Time is money.", example_zh: "时间就是金钱。" },
+        { word: "Year", meaning: "年", example: "This year is 2026.", example_zh: "今年是2026年。" },
+        { word: "Month", meaning: "月份", example: "January is the first month.", example_zh: "一月是第一个月。" },
+        { word: "Week", meaning: "星期", example: "I will see you next week.", example_zh: "下周见。" },
+        { word: "Weather", meaning: "天气", example: "The weather is nice today.", example_zh: "今天天气很好。" },
+        { word: "Sun", meaning: "太阳", example: "The sun is shining.", example_zh: "阳光照耀。" },
+        { word: "Moon", meaning: "月亮", example: "The moon is beautiful.", example_zh: "月亮很美。" },
+        { word: "Star", meaning: "星星", example: "Look at the stars.", example_zh: "看那些星星。" },
+        { word: "Sky", meaning: "天空", example: "The sky is blue.", example_zh: "天空是蓝色的。" },
+        { word: "Tree", meaning: "树", example: "There is a tree in the garden.", example_zh: "花园里有一棵树。" },
+        { word: "Flower", meaning: "花", example: "She likes flowers.", example_zh: "她喜欢花。" },
+        { word: "River", meaning: "河流", example: "The river flows slowly.", example_zh: "河流缓慢地流淌。" },
+        { word: "Mountain", meaning: "山", example: "We climbed the mountain.", example_zh: "我们爬上了山。" },
+        { word: "Sea", meaning: "海", example: "I love the sea.", example_zh: "我爱大海。" },
+        { word: "Animal", meaning: "动物", example: "Dogs are friendly animals.", example_zh: "狗是友好的动物。" },
+        { word: "Dog", meaning: "狗", example: "My dog is cute.", example_zh: "我的狗很可爱。" },
+        { word: "Cat", meaning: "猫", example: "The cat is sleeping.", example_zh: "猫在睡觉。" },
+        { word: "Bird", meaning: "鸟", example: "Birds can fly.", example_zh: "鸟会飞。" },
+        { word: "Fish", meaning: "鱼", example: "I like to eat fish.", example_zh: "我喜欢吃鱼。" },
+        { word: "Room", meaning: "房间", example: "This is my room.", example_zh: "这是我的房间。" },
+        { word: "Door", meaning: "门", example: "Please close the door.", example_zh: "请关上门。" },
+        { word: "Window", meaning: "窗户", example: "Open the window.", example_zh: "打开窗户。" },
+        { word: "Table", meaning: "桌子", example: "The book is on the table.", example_zh: "书在桌子上。" },
+        { word: "Chair", meaning: "椅子", example: "Sit on the chair.", example_zh: "坐在椅子上。" },
+        { word: "Bed", meaning: "床", example: "I go to bed at 10.", example_zh: "我十点上床睡觉。" },
+        { word: "Phone", meaning: "电话", example: "My phone is new.", example_zh: "我的手机是新的。" },
+        { word: "Computer", meaning: "电脑", example: "I use a computer for work.", example_zh: "我用电脑工作。" },
+        { word: "Music", meaning: "音乐", example: "I like listening to music.", example_zh: "我喜欢听音乐。" },
+        { word: "Movie", meaning: "电影", example: "Let's watch a movie.", example_zh: "我们看一部电影吧。" },
+        { word: "Sport", meaning: "运动", example: "Football is a popular sport.", example_zh: "足球是一项受欢迎的运动。" },
+        { word: "Game", meaning: "游戏", example: "Do you like video games?", example_zh: "你喜欢电子游戏吗？" },
+        { word: "Work", meaning: "工作", example: "I have a lot of work.", example_zh: "我有很多工作。" },
+        { word: "Job", meaning: "职业", example: "He has a good job.", example_zh: "他有一份好工作。" },
+        { word: "Company", meaning: "公司", example: "She works in a big company.", example_zh: "她在一家大公司工作。" },
+        { word: "Office", meaning: "办公室", example: "My office is on the second floor.", example_zh: "我的办公室在二楼。" },
+        { word: "Meeting", meaning: "会议", example: "We have a meeting at 9.", example_zh: "我们九点开会。" },
+        { word: "Travel", meaning: "旅行", example: "I love to travel.", example_zh: "我喜欢旅行。" },
+        { word: "Holiday", meaning: "假日", example: "We are on holiday.", example_zh: "我们在度假。" },
+        { word: "Weekend", meaning: "周末", example: "What are you doing this weekend?", example_zh: "你这个周末做什么？" },
+        { word: "Breakfast", meaning: "早餐", example: "I have breakfast at 7.", example_zh: "我七点吃早餐。" },
+        { word: "Lunch", meaning: "午餐", example: "Let's have lunch together.", example_zh: "我们一起吃午餐吧。" },
+        { word: "Dinner", meaning: "晚餐", example: "Dinner is ready.", example_zh: "晚餐准备好了。" },
+        { word: "Restaurant", meaning: "餐厅", example: "We ate at a nice restaurant.", example_zh: "我们在一家不错的餐厅吃了饭。" },
+        { word: "Shop", meaning: "商店", example: "I need to go to the shop.", example_zh: "我需要去商店。" },
+        { word: "Market", meaning: "市场", example: "The market is busy.", example_zh: "市场很繁忙。" },
+        { word: "Price", meaning: "价格", example: "The price is too high.", example_zh: "价格太高了。" },
+        { word: "Money", meaning: "钱", example: "I don't have enough money.", example_zh: "我没有足够的钱。" },
+        { word: "Bank", meaning: "银行", example: "I need to go to the bank.", example_zh: "我需要去银行。" },
+        { word: "Hospital", meaning: "医院", example: "He is in the hospital.", example_zh: "他在医院。" },
+        { word: "Doctor", meaning: "医生", example: "The doctor is kind.", example_zh: "医生很和蔼。" },
+        { word: "Nurse", meaning: "护士", example: "The nurse helps patients.", example_zh: "护士帮助病人。" },
+        { word: "Medicine", meaning: "药", example: "Take this medicine.", example_zh: "服用这种药。" },
+        { word: "University", meaning: "大学", example: "She studies at a university.", example_zh: "她在大学学习。" },
+        { word: "Lesson", meaning: "课程", example: "We have an English lesson.", example_zh: "我们有一节英语课。" },
+        { word: "Homework", meaning: "家庭作业", example: "I do my homework in the evening.", example_zh: "我晚上做家庭作业。" },
+        { word: "Exam", meaning: "考试", example: "I passed the exam.", example_zh: "我通过了考试。" },
+        { word: "Score", meaning: "分数", example: "My score is high.", example_zh: "我的分数很高。" },
+        { word: "Paper", meaning: "纸", example: "Write on the paper.", example_zh: "在纸上写。" },
+        { word: "Pen", meaning: "钢笔", example: "I need a pen.", example_zh: "我需要一支钢笔。" },
+        { word: "Pencil", meaning: "铅笔", example: "Use a pencil to draw.", example_zh: "用铅笔画画。" },
+        { word: "Bag", meaning: "包", example: "I carry my bag.", example_zh: "我背我的包。" },
+        { word: "Clothes", meaning: "衣服", example: "I bought some new clothes.", example_zh: "我买了一些新衣服。" },
+        { word: "Shirt", meaning: "衬衫", example: "He wears a blue shirt.", example_zh: "他穿蓝色衬衫。" },
+        { word: "Shoes", meaning: "鞋子", example: "These shoes are comfortable.", example_zh: "这双鞋很舒服。" },
+        { word: "Hat", meaning: "帽子", example: "She wears a hat.", example_zh: "她戴帽子。" },
+        { word: "Watch", meaning: "手表", example: "I check my watch.", example_zh: "我看一下手表。" },
+        { word: "Glasses", meaning: "眼镜", example: "I need glasses to read.", example_zh: "我需要眼镜阅读。" },
+        { word: "Key", meaning: "钥匙", example: "I lost my keys.", example_zh: "我丢了钥匙。" },
+        { word: "Wall", meaning: "墙", example: "The wall is white.", example_zh: "墙是白色的。" },
+        { word: "Floor", meaning: "地板", example: "The floor is clean.", example_zh: "地板是干净的。" },
+        { word: "Light", meaning: "灯", example: "Turn on the light.", example_zh: "打开灯。" },
+        { word: "Electricity", meaning: "电", example: "The electricity is off.", example_zh: "停电了。" },
+        { word: "Air", meaning: "空气", example: "Fresh air is good.", example_zh: "新鲜空气很好。" },
+        { word: "Fire", meaning: "火", example: "Fire is hot.", example_zh: "火是热的。" },
+        { word: "Earth", meaning: "地球", example: "We live on Earth.", example_zh: "我们生活在地球上。" },
+        { word: "World", meaning: "世界", example: "The world is big.", example_zh: "世界很大。" },
+        { word: "Person", meaning: "人", example: "She is a nice person.", example_zh: "她是一个好人。" }
+    ];
+
+    // ============================================================
+
+    // ---------- 应用状态 ----------
+    let currentList = [...vocabulary];
+    let currentIndex = 0;
+    let isFlipped = false;
+    let currentMode = 'learn';
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizAnswered = false;
+    let quizCorrectCount = 0;
+    const QUIZ_SIZE = 20;
+
+    // DOM 引用
+    const learnSection = document.getElementById('learnSection');
+    const quizSection = document.getElementById('quizSection');
+    const modeLearnBtn = document.getElementById('modeLearnBtn');
+    const modeQuizBtn = document.getElementById('modeQuizBtn');
+    const flashCard = document.getElementById('flashCard');
+    const frontWord = document.getElementById('frontWord');
+    const backMeaning = document.getElementById('backMeaning');
+    const backExample = document.getElementById('backExample');
+    const backExampleZh = document.getElementById('backExampleZh');
+    const cardContainer = document.getElementById('cardContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const progressFill = document.getElementById('progressFill');
+    const counterText = document.getElementById('counterText');
+    const quizWord = document.getElementById('quizWord');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const nextQuizBtn = document.getElementById('nextQuizBtn');
+    const vocabListBtn = document.getElementById('vocabListBtn');
+    const vocabModal = document.getElementById('vocabModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const wordListContainer = document.getElementById('wordListContainer');
+    const speakLearnBtn = document.getElementById('speakLearnBtn');
+    const speakQuizBtn = document.getElementById('speakQuizBtn');
+    const speakExampleBtn = document.getElementById('speakExampleBtn');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+
+    // ---------- 语音功能 ----------
+    function speakWord(text) {
+        if (!window.speechSynthesis) {
+            alert('您的浏览器不支持语音合成，请使用最新版 Chrome 或 Edge。');
+            return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        utterance.pitch = 1;
+        utterance.volume = 1;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // ---------- 辅助 ----------
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function updateProgress() {
+        const total = currentList.length;
+        const current = currentIndex + 1;
+        const percent = ((currentIndex) / total) * 100;
+        progressFill.style.width = `${Math.min(percent, 100)}%`;
+        counterText.textContent = `${current} / ${total}`;
+    }
+
+    // ---------- 学习模式 ----------
+    function renderLearnCard() {
+        if (!currentList.length) return;
+        const item = currentList[currentIndex];
+        frontWord.textContent = item.word;
+        backMeaning.textContent = item.meaning;
+        const exampleText = `"${item.example}"`;
+        backExample.innerHTML = `<span>${exampleText}</span><button class="speak-btn small" id="speakExampleBtn" aria-label="发音例句">🔊</button>`;
+        backExampleZh.textContent = item.example_zh || '（例句翻译待补充）';
+        // 重新绑定例句发音按钮（避免重复绑定）
+        const newExampleBtn = document.getElementById('speakExampleBtn');
+        if (newExampleBtn) {
+            newExampleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                speakWord(item.example);
+            });
+        }
+        flashCard.classList.remove('flipped');
+        isFlipped = false;
+        updateProgress();
+    }
+
+    function toggleFlip() {
+        flashCard.classList.toggle('flipped');
+        isFlipped = !isFlipped;
+    }
+
+    function goToPrev() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderLearnCard();
+        }
+    }
+
+    function goToNext() {
+        if (currentIndex < currentList.length - 1) {
+            currentIndex++;
+            renderLearnCard();
+        }
+    }
+
+    function shuffleList() {
+        shuffleArray(currentList);
+        currentIndex = 0;
+        renderLearnCard();
+    }
+
+    // ---------- 搜索功能 ----------
+    function performSearch() {
+        const query = searchInput.value.trim();
+        if (!query) {
+            alert('请输入要搜索的单词');
+            return;
+        }
+        const lowerQuery = query.toLowerCase();
+        // 先尝试完全匹配
+        let idx = currentList.findIndex(item => item.word.toLowerCase() === lowerQuery);
+        if (idx === -1) {
+            // 尝试部分匹配（包含）
+            idx = currentList.findIndex(item => item.word.toLowerCase().includes(lowerQuery));
+        }
+        if (idx !== -1) {
+            currentIndex = idx;
+            renderLearnCard();
+            // 如果有翻转，自动翻转回来
+            if (flashCard.classList.contains('flipped')) {
+                flashCard.classList.remove('flipped');
+                isFlipped = false;
+            }
+            // 可选：将搜索框内容清空或高亮
+            searchInput.value = '';
+        } else {
+            alert(`未找到包含 “${query}” 的单词`);
+        }
+    }
+
+    // ---------- 测验模式 ----------
+    function generateQuiz() {
+        const pool = [...currentList];
+        shuffleArray(pool);
+        const count = Math.min(pool.length, QUIZ_SIZE);
+        quizQuestions = pool.slice(0, count);
+        quizIndex = 0;
+        quizAnswered = false;
+        quizCorrectCount = 0;
+        renderQuizQuestion();
+        quizFeedback.textContent = '💡 选择正确的释义';
+        quizFeedback.style.color = '#475569';
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.classList.remove('correct', 'wrong', 'disabled');
+            btn.disabled = false;
+        });
+        nextQuizBtn.textContent = '下一题 ➜';
+    }
+
+    function renderQuizQuestion() {
+        if (!quizQuestions.length || quizIndex >= quizQuestions.length) {
+            const total = quizQuestions.length;
+            const correct = quizCorrectCount;
+            quizFeedback.innerHTML = `🎉 完成！答对 <strong>${correct}</strong> / ${total} 题！`;
+            quizFeedback.style.color = '#0f172a';
+            quizWord.textContent = '🏁 测验结束';
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.textContent = '—';
+                btn.classList.add('disabled');
+                btn.disabled = true;
+            });
+            nextQuizBtn.textContent = '🔄 再来一次';
+            return;
+        }
+
+        const q = quizQuestions[quizIndex];
+        quizWord.textContent = q.word;
+        quizAnswered = false;
+
+        let options = [q.meaning];
+        const allMeanings = vocabulary.map(v => v.meaning);
+        const shuffledMeanings = shuffleArray([...allMeanings]);
+        for (let m of shuffledMeanings) {
+            if (options.length >= 4) break;
+            if (!options.includes(m) && m !== q.meaning) {
+                options.push(m);
+            }
+        }
+        while (options.length < 4) {
+            const fallbacks = ['好的', '坏的', '新的', '旧的', '热的', '冷的'];
+            const fb = fallbacks[Math.floor(Math.random() * fallbacks.length)];
+            if (!options.includes(fb)) options.push(fb);
+        }
+        shuffleArray(options);
+
+        const btns = document.querySelectorAll('.option-btn');
+        btns.forEach((btn, idx) => {
+            btn.textContent = options[idx] || '?';
+            btn.classList.remove('correct', 'wrong', 'disabled');
+            btn.disabled = false;
+            btn.dataset.correct = (options[idx] === q.meaning) ? 'true' : 'false';
+        });
+
+        quizFeedback.textContent = '🤔 选一个答案吧';
+        quizFeedback.style.color = '#475569';
+        nextQuizBtn.textContent = '下一题 ➜';
+    }
+
+    function handleQuizAnswer(btn) {
+        if (quizAnswered) return;
+        if (!quizQuestions.length || quizIndex >= quizQuestions.length) return;
+        if (btn.disabled) return;
+
+        const isCorrect = btn.dataset.correct === 'true';
+        quizAnswered = true;
+        const allBtns = document.querySelectorAll('.option-btn');
+        allBtns.forEach(b => {
+            b.classList.add('disabled');
+            b.disabled = true;
+            if (b.dataset.correct === 'true') {
+                b.classList.add('correct');
+            }
+        });
+
+        if (isCorrect) {
+            quizCorrectCount++;
+            btn.classList.add('correct');
+            quizFeedback.innerHTML = '✅ 完全正确！';
+            quizFeedback.style.color = '#16a34a';
+        } else {
+            btn.classList.add('wrong');
+            const correctAnswer = Array.from(allBtns).find(b => b.dataset.correct === 'true');
+            if (correctAnswer) {
+                quizFeedback.innerHTML = `❌ 正确答案是 “${correctAnswer.textContent}”`;
+            } else {
+                quizFeedback.innerHTML = '❌ 再想想吧！';
+            }
+            quizFeedback.style.color = '#dc2626';
+        }
+    }
+
+    function nextQuizQuestion() {
+        if (!quizQuestions.length) {
+            generateQuiz();
+            return;
+        }
+        if (quizIndex >= quizQuestions.length) {
+            generateQuiz();
+            return;
+        }
+        const btns = document.querySelectorAll('.option-btn');
+        const anyDisabled = Array.from(btns).some(b => b.disabled);
+        if (!anyDisabled) {
+            quizFeedback.textContent = '⚠️ 请先回答当前题目！';
+            quizFeedback.style.color = '#f59e0b';
+            return;
+        }
+        quizIndex++;
+        if (quizIndex >= quizQuestions.length) {
+            renderQuizQuestion();
+        } else {
+            renderQuizQuestion();
+        }
+    }
+
+    // ---------- 模式切换 ----------
+    function setMode(mode) {
+        currentMode = mode;
+        if (mode === 'learn') {
+            learnSection.style.display = 'block';
+            quizSection.classList.remove('active');
+            modeLearnBtn.classList.add('active');
+            modeQuizBtn.classList.remove('active');
+            document.getElementById('searchArea').style.display = 'flex'; // 显示搜索
+            renderLearnCard();
+        } else {
+            learnSection.style.display = 'none';
+            quizSection.classList.add('active');
+            modeLearnBtn.classList.remove('active');
+            modeQuizBtn.classList.add('active');
+            document.getElementById('searchArea').style.display = 'none'; // 隐藏搜索
+            if (!quizQuestions.length || quizQuestions.length !== Math.min(currentList.length, QUIZ_SIZE)) {
+                generateQuiz();
+            } else {
+                renderQuizQuestion();
+            }
+        }
+    }
+
+    // ---------- 词汇表 ----------
+    function renderVocabList() {
+        wordListContainer.innerHTML = '';
+        vocabulary.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'word-item';
+            div.innerHTML = `
+                <div class="en">${item.word}</div>
+                <div class="zh">${item.meaning}</div>
+                <div class="ex">📌 ${item.example}</div>
+                <div class="ex-zh">${item.example_zh || ''}</div>
+            `;
+            wordListContainer.appendChild(div);
+        });
+    }
+
+    function openModal() {
+        renderVocabList();
+        vocabModal.classList.add('active');
+    }
+
+    function closeModal() {
+        vocabModal.classList.remove('active');
+    }
+
+    // ---------- 初始化 ----------
+    function init() {
+        shuffleArray(currentList);
+        currentIndex = 0;
+        renderLearnCard();
+
+        // 事件绑定
+        cardContainer.addEventListener('click', (e) => {
+            if (e.target.closest('.speak-btn')) return;
+            toggleFlip();
+        });
+
+        prevBtn.addEventListener('click', goToPrev);
+        nextBtn.addEventListener('click', goToNext);
+        shuffleBtn.addEventListener('click', shuffleList);
+
+        modeLearnBtn.addEventListener('click', () => setMode('learn'));
+        modeQuizBtn.addEventListener('click', () => setMode('quiz'));
+
+        optionsContainer.addEventListener('click', (e) => {
+            const btn = e.target.closest('.option-btn');
+            if (!btn) return;
+            if (btn.disabled) return;
+            handleQuizAnswer(btn);
+        });
+
+        nextQuizBtn.addEventListener('click', nextQuizQuestion);
+
+        vocabListBtn.addEventListener('click', openModal);
+        closeModalBtn.addEventListener('click', closeModal);
+        vocabModal.addEventListener('click', (e) => {
+            if (e.target === vocabModal) closeModal();
+        });
+
+        speakLearnBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const word = frontWord.textContent;
+            speakWord(word);
+        });
+
+        speakQuizBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const word = quizWord.textContent;
+            if (word && !word.includes('🏁')) {
+                speakWord(word);
+            } else {
+                speakWord('Hello');
+            }
+        });
+
+        // 搜索事件
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                performSearch();
+            }
+        });
+
+        // 键盘
+        document.addEventListener('keydown', (e) => {
+            if (vocabModal.classList.contains('active')) {
+                if (e.key === 'Escape') closeModal();
+                return;
+            }
+            if (currentMode === 'learn') {
+                if (e.key === 'ArrowLeft') goToPrev();
+                else if (e.key === 'ArrowRight') goToNext();
+                else if (e.key === ' ') {
+                    e.preventDefault();
+                    const word = frontWord.textContent;
+                    speakWord(word);
+                }
+            }
+        });
+
+        generateQuiz();
+        setMode('learn');
+    }
+
+    init();
+</script>
+</body>
+</html>

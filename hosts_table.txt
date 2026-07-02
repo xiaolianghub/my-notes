@@ -1,0 +1,4 @@
+IP地址          域名                         用途
+127.0.0.1      hub5btmain.sandai.net         屏蔽/重定向 迅雷BT下载
+127.0.0.1      hub5emu.sandai.net            屏蔽/重定向 迅雷加速器
+192.168.1.101  windows10.microdone.cn         本地网络地址
